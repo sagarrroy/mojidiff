@@ -231,6 +231,9 @@ data, model, maths, sampler and decoder are wired correctly.
 
 All 9 tests pass (`uv run pytest`).
 
+`run_test_cases.py` runs the 15 test cases from the report (input → expected → actual → pass/fail) and writes
+the table to `figures/test_results.md`. All 15 pass.
+
 ## 11. Python fundamentals used
 
 | Concept | Where it appears |

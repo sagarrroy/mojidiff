@@ -56,7 +56,8 @@ def sample(model, cond: torch.Tensor, uncond: torch.Tensor, shape: tuple, steps:
             v = model(x, t_batch, cond)
         else:
             # Ask twice in one batch: with the prompt and without it, then push away from "without".
-            v_both = model(torch.cat([x, x]), torch.cat([t_batch, t_batch]), torch.cat([cond, uncond]))
+            v_both = model(torch.cat([x, x]), torch.cat([t_batch, t_batch]),
+                           torch.cat([cond, uncond]))
             v_cond, v_uncond = v_both.chunk(2)
             v = v_uncond + guidance * (v_cond - v_uncond)
         x = x - (t - t_next) * v                                  # one Euler step towards t = 0

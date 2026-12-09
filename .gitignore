@@ -13,3 +13,4 @@ dist/
 MojiDiff-handoff.md
 logs_vae.txt
 data/processed/captions.tmp
+report/
