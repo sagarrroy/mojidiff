@@ -1,0 +1,37 @@
+[project]
+name = "mojidiff"
+version = "0.1.0"
+description = "Text-to-emoji latent diffusion model, trained on open emoji sets"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.7",
+    "torchvision>=0.22",
+    "diffusers>=0.33",
+    "transformers>=4.50",
+    "accelerate>=1.5",
+    "safetensors",
+    "pillow",
+    "numpy",
+    "tqdm",
+    "matplotlib",
+    "fastapi",
+    "uvicorn",
+    "resvg-py",
+    "websockets>=17.4",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+# Pull GPU (CUDA 12.8) builds of torch from PyTorch's own package index.
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv]
+package = false

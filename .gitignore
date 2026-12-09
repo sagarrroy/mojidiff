@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+data/raw/
+data/processed/
+checkpoints/
+outputs/
+logs/
+venv/
+node_modules/
+web/dist/
+dist/
+*.docx
+MojiDiff-handoff.md
+logs_vae.txt
+data/processed/captions.tmp
